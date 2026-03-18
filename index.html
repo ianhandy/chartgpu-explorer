@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChartGPU Explorer</title>
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="header">
+      <h1>ChartGPU <span class="accent">Explorer</span></h1>
+      <div id="fps-counter">-- FPS</div>
+    </header>
+
+    <div id="toolbar">
+      <div class="toolbar-group">
+        <label>Chart Type</label>
+        <select id="chart-type">
+          <option value="scatter">Scatter</option>
+          <option value="line">Time Series</option>
+          <option value="candlestick">Candlestick</option>
+        </select>
+      </div>
+
+      <div class="toolbar-group">
+        <label>Demo Data</label>
+        <select id="demo-select">
+          <option value="">— Load demo —</option>
+          <option value="random-1m">1M Random Points</option>
+          <option value="random-5m">5M Random Points</option>
+          <option value="sine-wave">Sine Wave (500K)</option>
+          <option value="stock-ohlc">Stock OHLC (10K)</option>
+          <option value="sensor">Sensor Readings (200K)</option>
+          <option value="clusters">Clustered (1M)</option>
+        </select>
+      </div>
+
+      <div class="toolbar-group" id="column-mapping" style="display:none;">
+        <label>X Column</label>
+        <select id="col-x"></select>
+        <label>Y Column</label>
+        <select id="col-y"></select>
+        <label>Color</label>
+        <select id="col-color"><option value="">— none —</option></select>
+        <label>Size</label>
+        <select id="col-size"><option value="">— none —</option></select>
+        <button id="apply-mapping">Apply</button>
+      </div>
+
+      <div class="toolbar-group">
+        <button id="benchmark-btn">Benchmark Mode</button>
+      </div>
+    </div>
+
+    <div id="drop-zone" class="drop-zone">
+      <div class="drop-zone-text">
+        <span class="drop-icon">&#x1F4C2;</span>
+        <p>Drop CSV or JSON file here</p>
+        <p class="subtle">or click to browse</p>
+      </div>
+      <input type="file" id="file-input" accept=".csv,.json,.tsv" />
+    </div>
+
+    <div id="chart-area" style="display:none;">
+      <div id="chart-container"></div>
+      <div id="point-count"></div>
+    </div>
+
+    <div id="benchmark-area" style="display:none;">
+      <h2>Benchmark: ChartGPU vs Chart.js</h2>
+      <div id="benchmark-controls">
+        <label>Points:</label>
+        <select id="bench-points">
+          <option value="10000">10K</option>
+          <option value="50000">50K</option>
+          <option value="100000" selected>100K</option>
+          <option value="500000">500K</option>
+          <option value="1000000">1M</option>
+        </select>
+        <button id="bench-run">Run Benchmark</button>
+      </div>
+      <div id="benchmark-results">
+        <div class="bench-panel">
+          <h3>ChartGPU <span class="accent">(WebGPU)</span></h3>
+          <div id="bench-gpu-container" class="bench-chart"></div>
+          <div id="bench-gpu-stats" class="bench-stats"></div>
+        </div>
+        <div class="bench-panel">
+          <h3>Chart.js <span class="subtle">(Canvas 2D)</span></h3>
+          <canvas id="bench-canvas-chart" class="bench-chart"></canvas>
+          <div id="bench-canvas-stats" class="bench-stats"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
